@@ -1282,6 +1282,7 @@ if ( !class_exists( 'PT_CV_Settings' ) ) {
 						),
 					),
 				),
+				apply_filters( PT_CV_PREFIX_ . 'ovl_settings_extra', [] ),
 				array(
 					'label'		 => array(
 						'text' => __( 'Text Position', 'content-views-pro' ),
@@ -1548,10 +1549,11 @@ if ( !class_exists( 'PT_CV_Settings' ) ) {
 			// Width, Height
 			$units			 = [ 'px', 'em', 'rem', '%', 'vw', 'vh' ];
 			$idx			 = 0;
-			$layouts_with_wh = array_values( array_diff( array_keys( PT_CV_Values::hybrid_layouts() ), PT_CV_Values::ovl_layouts() ) );
+			$layouts_with_wh = apply_filters( PT_CV_PREFIX_ . 'need_thumbwh', array_values( array_diff( array_keys( PT_CV_Values::hybrid_layouts() ), PT_CV_Values::ovl_layouts() ) ) );
 			foreach ( $layouts_with_wh as $layout ) {
-				$with_sm = in_array( $layout, [ 'onebig1', 'onebig2' ] ) ? true : false;
-				foreach ( PT_CV_BlockToView::thumb_wh( $with_sm ) as $ar1 ) {
+				$with_sm		 = in_array( $layout, PT_CV_Values::hasone_layouts() ) ? true : false;
+				$settings_list	 = apply_filters( PT_CV_PREFIX_ . 'settings_thumbwh', PT_CV_BlockToView::thumb_wh( $with_sm ), $layout );
+				foreach ( $settings_list as $ar1 ) {
 					$inserted = array(
 						'label'			 => array(
 							'text' => $ar1[ 0 ],
@@ -1594,7 +1596,7 @@ if ( !class_exists( 'PT_CV_Settings' ) ) {
 								),
 							),
 						),
-						'dependence'	 => array( 'field-thumbnail-size', PT_CV_PREFIX . 'custom', '!=' ),
+						'dependence'	 => apply_filters( PT_CV_PREFIX_ . 'dependence_thumbwh', array( 'field-thumbnail-size', PT_CV_PREFIX . 'custom', '!=' ), $layout ),
 					);
 
 					array_splice( $args, 1 + $idx++, 0, array( $inserted ) );

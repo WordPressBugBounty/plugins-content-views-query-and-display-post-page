@@ -707,6 +707,8 @@ if ( !class_exists( 'ContentViews_Block' ) ) {
 			// compatible: /generateblocks-pro
 			$atts[ "gbBlockCondition" ]			 = [ 'type' => 'string', ];
 			$atts[ "gbBlockConditionInvert" ]	 = [ 'type' => 'boolean', ];
+			// compatible: /attributes-for-blocks
+			$atts[ "attributesForBlocks" ]		 = [ 'type' => 'object', ];
 
 			return apply_filters( PT_CV_PREFIX_ . 'block_attributes', $atts );
 		}
@@ -751,7 +753,7 @@ if ( !class_exists( 'ContentViews_Block' ) ) {
 			return PT_CV_Functions::setting_value( PT_CV_PREFIX . 'blockName' );
 		}
 
-		// TRUE for Shortcode_New_Layouts
+		// TRUE for Shortcode_New_Layouts, Shortcode_Imported_From_Library
 		static function is_hybrid() {
 			return PT_CV_Functions::setting_value( PT_CV_PREFIX . 'hybridLayout' );
 		}

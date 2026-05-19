@@ -2,9 +2,9 @@
 Contributors: pt-guy
 Tags: post grid, blocks, elementor, gutenberg, recent posts, gutenberg blocks, grid, display posts, post list, post slider, post accordion, category post, news, magazine, portfolio, latest posts, related posts
 Requires at least: 3.3
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 5.6
-Stable tag: 4.3
+Stable tag: 4.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -274,6 +274,12 @@ If you encounter any difficulties or if you have questions about Content Views, 
 
 
 == Changelog ==
+
+= 4.4 =
+* [Block] Fix compatible issue with WordPress 7.0
+* [Block] Prevent "Error loading block" caused by another plugin
+* [Block] Set field value to 0 on clicking the Reset button of some fields
+* [Shortcode] Fix issue of "Read more" button right after importing library layouts to shortcode
 
 = 4.3 =
 * Fix: [Block] Unexpected block error caused by another block plugin

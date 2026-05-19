@@ -504,6 +504,11 @@ if ( !class_exists( 'PT_CV_Html' ) ) {
 				return '';
 			}
 
+			// shortcode + not from content + new layouts/ any layouts imported from library
+			if ( PT_CV_Functions::is_view() && !$from && ContentViews_Block::is_hybrid() ) {
+				return '';
+			}
+
 			// Fix duplicated readmore for one others layout
 			$view_type = PT_CV_Functions::get_global_variable( 'view_type' );
 			if ( !$from && $view_type === 'one_others' ) {
