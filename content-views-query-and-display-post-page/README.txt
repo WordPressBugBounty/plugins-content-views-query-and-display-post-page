@@ -1,10 +1,10 @@
-=== Content Views - Post Grid & Filter, Recent Posts, Category Posts ... (Shortcode, Gutenberg Blocks, and Widgets for Elementor) ===
+=== Content Views - Post Grid & Filter (Shortcode, Blocks, Elementor Widgets) ===
 Contributors: pt-guy
-Tags: post grid, blocks, elementor, gutenberg, recent posts, gutenberg blocks, grid, display posts, post list, post slider, post accordion, category post, news, magazine, portfolio, latest posts, related posts
-Requires at least: 3.3
-Tested up to: 7.0
+Tags: post, grid, block, elementor, category
+Requires at least: 5.0
+Tested up to: 7.0.2
 Requires PHP: 5.6
-Stable tag: 4.4
+Stable tag: 4.5
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -274,6 +274,13 @@ If you encounter any difficulties or if you have questions about Content Views, 
 
 
 == Changelog ==
+
+= 4.5 =
+* [Shortcode] Improved security for the Preview panel by enforcing user role/capability checks.
+* [Shortcode] Secured Preview request data handling (credit to Jakub Herman).
+* [Shortcode] Restricted preview access for non-public posts (credit to Averon Averenkov).
+* Improved code for better security and translation support.
+* Other tweaks and improvements
 
 = 4.4 =
 * [Block] Fix compatible issue with WordPress 7.0
