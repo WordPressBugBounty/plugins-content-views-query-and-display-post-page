@@ -640,6 +640,12 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 				return sprintf( __( 'Error: View %s may not exist', 'content-views-query-and-display-post-page' ), "<strong>$view_id</strong>" );
 			}
 
+			// Do this for all cases
+			if ( isset( $settings[ PT_CV_PREFIX . 'post_status' ] ) ) {
+				$settings[ PT_CV_PREFIX . 'post_status' ] = self::refine_status( $settings );
+			}
+
+
 			do_action( PT_CV_PREFIX_ . 'view_process_start' );
 
 			global $pt_cv_glb, $pt_cv_id;
@@ -1234,10 +1240,6 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- $settings is sanitized later, before it's used.
 				parse_str( $_POST[ 'data' ], $settings );
 
-				// Prevent users without permission from previewing non-public posts.
-				if ( isset( $settings[ PT_CV_PREFIX . 'post_status' ] ) && !current_user_can( 'read_private_posts' ) ) {
-					$settings[ PT_CV_PREFIX . 'post_status' ] = array( 'publish' );
-				}
 
 				$view_id = cv_sanitize_vid( PT_CV_Functions::url_extract_param( 'id' ) );
 				if ( empty( $view_id ) ) {
@@ -1614,6 +1616,41 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 
 		static function has_pro() {
 			return class_exists( 'PT_Content_Views_Pro' ) || get_option( 'pt_cv_version_pro' );
+		}
+
+		/**
+		 * Prevent users without permission from previewing non-public posts.
+		 * @since 4.5.1
+		 * @return array Allowed statuses
+		 */
+		static function refine_status( $settings ) {
+			// Selected post statuses.
+			$selected_statuses = (array) $settings[ PT_CV_PREFIX . 'post_status' ];
+
+			// Only check capabilities if needed.
+			$edit_statuses	 = array( 'draft', 'pending', 'future', 'auto-draft', 'inherit', 'trash' );
+			$need_edit		 = (bool) array_intersect( $edit_statuses, $selected_statuses );
+			$can_edit		 = $need_edit ? current_user_can( 'edit_posts' ) : true;
+
+			// Validate selected statuses.
+			$allowed_statuses = array();
+
+			foreach ( $selected_statuses as $status ) {
+				// Allow publish and custom statuses
+				$allow = true;
+
+				if ( 'private' === $status ) {
+					$allow = current_user_can( 'read_private_posts' );
+				} elseif ( in_array( $status, $edit_statuses ) ) {
+					$allow = $can_edit;
+				}
+
+				if ( $allow ) {
+					$allowed_statuses[] = $status;
+				}
+			}
+
+			return !empty( $allowed_statuses ) ? $allowed_statuses : array( 'publish' );
 		}
 
 	}
