@@ -1628,9 +1628,10 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 			$selected_statuses = (array) $settings[ PT_CV_PREFIX . 'post_status' ];
 
 			// Only check capabilities if needed.
+			// Prevent Contributors/Authors from seeing unpublished posts of others, but also prevent seeing their own unpublished posts
 			$edit_statuses	 = array( 'draft', 'pending', 'future', 'auto-draft', 'inherit', 'trash' );
 			$need_edit		 = (bool) array_intersect( $edit_statuses, $selected_statuses );
-			$can_edit		 = $need_edit ? current_user_can( 'edit_posts' ) : true;
+			$can_edit		 = $need_edit ? current_user_can( 'edit_others_posts' ) : true;
 
 			// Validate selected statuses.
 			$allowed_statuses = array();
