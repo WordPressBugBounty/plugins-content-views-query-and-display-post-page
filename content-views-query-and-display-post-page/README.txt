@@ -4,7 +4,7 @@ Tags: post grid, post filter, block, elementor, category filter
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 4.5.1.1
+Stable tag: 4.5.1.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -274,6 +274,9 @@ If you encounter any difficulties or if you have questions about Content Views, 
 
 
 == Changelog ==
+
+= 4.5.1.2 =
+* [Shortcode] Restrict custom post statuses in shortcode output for unauthorized users
 
 = 4.5.1.1 =
 * [Shortcode] Further restrict non-public posts in shortcode output for unauthorized users

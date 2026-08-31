@@ -1633,17 +1633,33 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 			$need_edit		 = (bool) array_intersect( $edit_statuses, $selected_statuses );
 			$can_edit		 = $need_edit ? current_user_can( 'edit_others_posts' ) : true;
 
+			// Pull all registered statuses
+			$registered_statuses = get_post_stati( array(), 'objects' );
+
 			// Validate selected statuses.
 			$allowed_statuses = array();
 
 			foreach ( $selected_statuses as $status ) {
-				// Allow publish and custom statuses
-				$allow = true;
 
-				if ( 'private' === $status ) {
+				// Unrecognized status is refused
+				if ( !isset( $registered_statuses[ $status ] ) ) {
+					continue;
+				}
+
+				$allow		 = false;
+				$status_obj	 = $registered_statuses[ $status ];
+
+				if ( 'publish' === $status ) {
+					$allow = true;
+				} elseif ( 'private' === $status || !empty( $status_obj->private ) ) {
 					$allow = current_user_can( 'read_private_posts' );
 				} elseif ( in_array( $status, $edit_statuses ) ) {
 					$allow = $can_edit;
+				} elseif ( !empty( $status_obj->public ) ) {
+					$allow = true;
+				} else {
+					// non-public custom statuses
+					$allow = current_user_can( 'edit_others_posts' );
 				}
 
 				if ( $allow ) {
