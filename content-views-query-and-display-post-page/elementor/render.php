@@ -31,7 +31,7 @@ if ( !class_exists( 'ContentViews_Elementor_Render' ) ) {
 
 			self::show_widget_id( $view_id );
 
-			unset( $settings[ PT_CV_PREFIX . 'rebuild' ] );
+			if ( is_array( $settings ) ) { unset( $settings[ PT_CV_PREFIX . 'rebuild' ] ); }
 
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Output escaped in view_process_settings
 			echo PT_CV_Functions::view_process_settings( $view_id, $settings );

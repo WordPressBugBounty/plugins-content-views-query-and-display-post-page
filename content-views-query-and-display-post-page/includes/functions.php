@@ -640,12 +640,6 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 				return sprintf( __( 'Error: View %s may not exist', 'content-views-query-and-display-post-page' ), "<strong>$view_id</strong>" );
 			}
 
-			// Do this for all cases
-			if ( isset( $settings[ PT_CV_PREFIX . 'post_status' ] ) ) {
-				$settings[ PT_CV_PREFIX . 'post_status' ] = self::refine_status( $settings );
-			}
-
-
 			do_action( PT_CV_PREFIX_ . 'view_process_start' );
 
 			global $pt_cv_glb, $pt_cv_id;
@@ -656,6 +650,11 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 
 			$pt_cv_id				 = $view_id;
 			$pt_cv_glb[ $pt_cv_id ]	 = array();
+
+			// Do this for all cases
+			if ( isset( $settings[ PT_CV_PREFIX . 'post_status' ] ) ) {
+				$settings[ PT_CV_PREFIX . 'post_status' ] = self::refine_status( $settings );
+			}
 
 			$view_settings								 = array_map( 'cv_esc_sql', $settings );
 			$pt_cv_glb[ $pt_cv_id ][ 'view_settings' ]	 = $view_settings;
@@ -1171,7 +1170,7 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 				$result = apply_filters( PT_CV_PREFIX_ . 'view_shortcode_output', null, $atts );
 				if ( empty( $result ) ) {
 					$settings	 = PT_CV_Functions::view_get_settings( $id );
-					unset( $settings[ PT_CV_PREFIX . 'rebuild' ] );
+					if ( is_array( $settings ) ) { unset( $settings[ PT_CV_PREFIX . 'rebuild' ] ); }
 					$view_html	 = PT_CV_Functions::view_process_settings( $id, $settings, null, $atts );
 					$result		 = PT_CV_Functions::view_final_output( $view_html );
 					do_action( PT_CV_PREFIX_ . 'flushed_output', $result );
@@ -1249,7 +1248,7 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 				$settings = apply_filters( PT_CV_PREFIX_ . 'preview_settings', $settings, $view_id );
 
 				// Prevent this value from being used in preview
-				unset( $settings[ PT_CV_PREFIX . 'rebuild' ] );
+				if ( is_array( $settings ) ) { unset( $settings[ PT_CV_PREFIX . 'rebuild' ] ); }
 
 				// Show output
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Output escaped in view_process_settings
@@ -1667,7 +1666,8 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 				}
 			}
 
-			return !empty( $allowed_statuses ) ? $allowed_statuses : array( 'publish' );
+			$result = !empty( $allowed_statuses ) ? $allowed_statuses : array( 'publish' );
+			return apply_filters( PT_CV_PREFIX_ . 'allowed_post_statuses', $result, $selected_statuses );
 		}
 
 	}

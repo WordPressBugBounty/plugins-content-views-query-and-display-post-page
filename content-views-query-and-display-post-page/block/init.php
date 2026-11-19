@@ -105,7 +105,7 @@ if ( !class_exists( 'ContentViews_Block' ) ) {
 				$settings	 = $block_data[ 1 ];
 				$view_id	 = !empty( $block_attributes[ 'blockId' ] ) ? cv_sanitize_vid( $block_attributes[ 'blockId' ] ) : PT_CV_Functions::string_random();
 
-				unset( $settings[ PT_CV_PREFIX . 'rebuild' ] );
+				if ( is_array( $settings ) ) { unset( $settings[ PT_CV_PREFIX . 'rebuild' ] ); }
 
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Output escaped in view_process_settings
 				echo PT_CV_Functions::view_process_settings( $view_id, $settings );
