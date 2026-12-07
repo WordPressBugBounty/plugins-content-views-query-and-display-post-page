@@ -29,7 +29,7 @@ class ContentViews_Block_Common {
 		if ( !empty( $_POST[ 'isblock' ] ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is checked before executing this action.
 			$apost	 = isset( $_POST[ 'postid' ] ) ? get_post( (int) $_POST[ 'postid' ] ) : null;
-			$content = isset( $apost->post_content ) ? $apost->post_content : '';
+			$content = PT_CV_Functions::can_use_post( $apost ) && isset( $apost->post_content ) ? $apost->post_content : '';
 			if ( has_blocks( $content ) ) {
 				$blocks = parse_blocks( $content );
 				// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- sanitized in cv_sanitize_vid

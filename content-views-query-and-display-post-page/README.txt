@@ -2,9 +2,9 @@
 Contributors: pt-guy
 Tags: post grid, post filter, block, elementor, category filter
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 4.5.2
+Stable tag: 4.6.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -274,6 +274,13 @@ If you encounter any difficulties or if you have questions about Content Views, 
 
 
 == Changelog ==
+
+= 4.6.0 =
+* Fix: Resolve deprecated JavaScript warnings for WordPress 7.2 compatibility
+* Security: Harden escaping of thumbnail wrapper class output (credit to AndrewN)
+* Security: Restrict queries to public post types
+* Security: [Block] Limit pagination block settings to permitted post types
+* Tweak: [Block Admin] Adjust some styles for block settings
 
 = 4.5.2 =
 * Fix: prevent a JavaScript conflict about the 'emulateTransitionEnd' function

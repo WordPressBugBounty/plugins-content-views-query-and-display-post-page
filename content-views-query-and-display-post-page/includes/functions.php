@@ -686,6 +686,12 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 
 			$dargs								 = apply_filters( PT_CV_PREFIX_ . 'all_display_settings', $dargs );
 			$args								 = apply_filters( PT_CV_PREFIX_ . 'query_parameters', $args );
+
+			// Purify content type
+			if ( isset( $args[ 'post_type' ] ) ) {
+				$args[ 'post_type' ] = self::refine_content_type( $args[ 'post_type' ] );
+			}
+
 			$pt_cv_glb[ $pt_cv_id ][ 'dargs' ]	 = $dargs;
 			$pt_cv_glb[ $pt_cv_id ][ 'args' ]	 = $args;
 			do_action( PT_CV_PREFIX_ . 'add_global_variables' );
@@ -1668,6 +1674,44 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 
 			$result = !empty( $allowed_statuses ) ? $allowed_statuses : array( 'publish' );
 			return apply_filters( PT_CV_PREFIX_ . 'allowed_post_statuses', $result, $selected_statuses );
+		}
+
+		/**
+		 * Check can use post/page as source to extract block settings
+		 * @since 4.5.3
+		 */
+		static function can_use_post( $apost ) {
+			if ( ! $apost
+				|| ! is_post_type_viewable( $apost->post_type )
+				|| post_password_required( $apost ) ) {
+				return false;
+			}
+
+			$status_viewable = function_exists( 'is_post_status_viewable' ) ? is_post_status_viewable( $apost->post_status ) : ( 'publish' === $apost->post_status );
+
+			return $status_viewable || current_user_can( 'read_post', $apost->ID );
+		}
+
+		/**
+		 * Prevent displaying unallowed post types
+		 * @since 4.6
+		 */
+		static function refine_content_type( $types ) {
+			$allowed = get_post_types( array( 'public' => true ) );
+
+			// Array in -> array out.
+			if ( is_array( $types ) ) {
+				$clean = array();
+				foreach ( $types as $type ) {
+					if ( is_string( $type ) && isset( $allowed[ $type ] ) ) {
+						$clean[] = $type;
+					}
+				}
+				return $clean ? $clean : array( 'post' );
+			}
+
+			// String in -> string out
+			return ( is_string( $types ) && isset( $allowed[ $types ] ) ) ? $types : 'post';
 		}
 
 	}
