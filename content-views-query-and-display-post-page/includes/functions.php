@@ -688,7 +688,7 @@ if ( !class_exists( 'PT_CV_Functions' ) ) {
 			$args								 = apply_filters( PT_CV_PREFIX_ . 'query_parameters', $args );
 
 			// Purify content type
-			if ( isset( $args[ 'post_type' ] ) ) {
+			if ( isset( $args[ 'post_type' ] ) && !isset( $view_settings[ PT_CV_PREFIX . 'rebuild' ] ) ) {
 				$args[ 'post_type' ] = self::refine_content_type( $args[ 'post_type' ] );
 			}
 
